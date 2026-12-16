@@ -1,0 +1,9 @@
+{
+  "name": "openllm",
+  "version": "1.0.0",
+  "description": "Get a second opinion, compare models and recall decisions across agents with OpenLLM MCP.",
+  "author": {
+    "name": "OpenLLM"
+  },
+  "repository": "https://github.com/openllmsh/skills"
+}

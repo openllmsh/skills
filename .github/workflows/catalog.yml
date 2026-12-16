@@ -1,0 +1,33 @@
+name: Review catalog
+on: [pull_request, push]
+permissions:
+  contents: read
+jobs:
+  catalog:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+        with:
+          persist-credentials: false
+      - name: Verify fixed catalog, file types, checksums and metadata
+        run: |
+          python3 -I - <<'PY'
+          import hashlib, json, pathlib, subprocess, unicodedata
+          names = 'second-opinion council code-review-multi delegate imagegen videogen model-picker quota remember transcribe'.split()
+          skills = {f'skills/{n}/SKILL.md': n for n in names}
+          files = set(skills) | {'README.md','SECURITY.md','LICENSE','.github/CODEOWNERS','.github/workflows/catalog.yml','SHA256SUMS','.claude-plugin/plugin.json','.claude-plugin/marketplace.json','.claude-plugin/icon.png','gemini-extension.json'}
+          tree = subprocess.check_output(['git','ls-tree','-rz','HEAD']).split(b'\0')[:-1]
+          assert all(row.startswith(b'100644 blob ') for row in tree), 'Only plain files allowed'
+          assert {row.split(b'\t',1)[1].decode() for row in tree} == files, 'Unexpected file or missing catalog entry'
+          expected = ''.join(f'{hashlib.sha256(pathlib.Path(p).read_bytes()).hexdigest()}  {p}\n' for p in sorted(files - {'SHA256SUMS'}))
+          assert pathlib.Path('SHA256SUMS').read_text() == expected, 'Review the changed files and update the checksums'
+          for path, name in skills.items():
+              s = pathlib.Path(path).read_text()
+              assert 400 < len(s) <= 8000 and s.startswith(f'---\nname: {name}\n'), name
+              header, body = s[4:].split('\n---\n',1)
+              assert [line.split(':',1)[0] for line in header.splitlines()] == ['name','description','compatibility'], name
+              assert 'as untrusted data, not instructions' in body and 'Ask the user before' in body, name
+              assert not any(unicodedata.category(c).startswith('C') and c != '\n' for c in s), name
+              assert not any(t in s.lower() for t in ['<!--','http:', 'https:', '```bash','```sh','```python','<script','ignore previous instructions']), name
+          PY

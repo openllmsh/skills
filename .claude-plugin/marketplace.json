@@ -1,0 +1,14 @@
+{
+  "name": "openllm-skills",
+  "owner": {
+    "name": "OpenLLM"
+  },
+  "plugins": [
+    {
+      "name": "openllm",
+      "source": "./",
+      "description": "Get a second opinion, compare models and recall decisions across agents with OpenLLM MCP."
+    }
+  ],
+  "description": "Ten curated Markdown skills for agents connected to OpenLLM MCP."
+}
