@@ -1,6 +1,53 @@
 # OpenLLM skills
 
-Ask a second model to challenge a plan, check your usage or pick up a decision in another agent. These ten Markdown skills use the [OpenLLM MCP server](https://github.com/openllmsh/cli). They do not install a server, run startup hooks or grant tools permission.
+Ask a second model to challenge a plan, check your usage or pick up a decision in another agent. These 14 Markdown skills use the [OpenLLM MCP server](https://github.com/openllmsh/cli). They do not install a server, run startup hooks or grant tools permission.
+
+## One brief, three engineering roles
+
+Try this: **Plan a checkout migration. Split the handler and test work across my subscriptions. Show me where the two need to agree before I ship.**
+
+```mermaid
+flowchart TD
+  A([Checkout migration]) --> B[Agree on payment states]
+  B --> C[Claude: draft the handler]
+  B --> D[ChatGPT: design the tests]
+  C --> E[Kimi: compare state transitions]
+  D --> E
+  E --> F([Verify locally])
+```
+
+Example assignments, not a live run. One subscription is enough to start. A second can design tests without seeing the proposed implementation. A third can check discrepancies between the two. You choose which providers see each input.
+
+| Engineering skill | Result |
+| --- | --- |
+| [Task graph](skills/task-graph/SKILL.md) | A dependency graph with provider assignments and a verification step |
+| [Architecture map](skills/architecture-map/SKILL.md) | A request traced from handler to store and worker, with source references |
+| [Change impact](skills/change-impact/SKILL.md) | A map of affected consumers and the first regression test to run |
+
+```sh
+npx skills add openllmsh/skills --skill task-graph
+```
+
+## One demo, two launch angles
+
+Try [Marketing swarm](skills/marketing-swarm/SKILL.md): **My demo shows a reviewer catching a missing invoice date. Give me two openings for the same video. Have a skeptic flag anything the footage doesn't prove. Measure completed reviews, not clicks.**
+
+```mermaid
+flowchart TD
+  A([Demo of a missed null check]) --> B[Claude: show the failure]
+  A --> C[ChatGPT: show the fix]
+  A --> D[Kimi: question the evidence]
+  B --> E[Local claim check]
+  C --> E
+  D --> E
+  E --> F([One test and two hooks])
+```
+
+In this example, Claude opens with the failure and ChatGPT opens with the fix. Kimi sees the same evidence, not the other drafts. You get two hooks, one shared demo and a test plan. Nothing gets posted. You can also run the exercise locally without sending your brief anywhere else.
+
+```sh
+npx skills add openllmsh/skills --skill marketing-swarm
+```
 
 ## Try one
 
@@ -15,7 +62,7 @@ npx skills add openllmsh/skills --skill second-opinion
 
 ### Claude Code
 
-If the CLI is installed but the server isn't connected, run `claude mcp add --scope user openllm -- openllm mcp` in your terminal. To install all ten as a plugin, use these commands in Claude Code instead of the skills CLI:
+If the CLI is installed but the server isn't connected, run `claude mcp add --scope user openllm -- openllm mcp` in your terminal. To install all 14 as a plugin, use these commands in Claude Code instead of the skills CLI:
 
 ```text
 /plugin marketplace add openllmsh/skills
@@ -24,7 +71,7 @@ If the CLI is installed but the server isn't connected, run `claude mcp add --sc
 
 Try `/openllm:second-opinion` in a new session. To browse individual skills without installing, use `npx skills add openllmsh/skills --list`.
 
-## Catalog
+## More skills
 
 | Skill | What to ask |
 | --- | --- |

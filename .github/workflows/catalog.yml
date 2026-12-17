@@ -14,7 +14,7 @@ jobs:
         run: |
           python3 -I - <<'PY'
           import hashlib, json, pathlib, subprocess, unicodedata
-          names = 'second-opinion council code-review-multi delegate imagegen videogen model-picker quota remember transcribe'.split()
+          names = 'second-opinion council code-review-multi delegate imagegen videogen model-picker quota remember transcribe architecture-map change-impact task-graph marketing-swarm'.split()
           skills = {f'skills/{n}/SKILL.md': n for n in names}
           files = set(skills) | {'README.md','SECURITY.md','LICENSE','.github/CODEOWNERS','.github/workflows/catalog.yml','SHA256SUMS','.claude-plugin/plugin.json','.claude-plugin/marketplace.json','.claude-plugin/icon.png','gemini-extension.json'}
           tree = subprocess.check_output(['git','ls-tree','-rz','HEAD']).split(b'\0')[:-1]

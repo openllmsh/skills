@@ -1,5 +1,5 @@
 {
   "name": "openllm-skills",
-  "version": "1.0.0",
-  "description": "Get a second opinion, compare models and recall decisions across agents with OpenLLM MCP."
+  "version": "1.1.0",
+  "description": "Map code, plan parallel tasks and test launch messaging across AI subscriptions with OpenLLM MCP."
 }
